@@ -79,18 +79,25 @@ const kindLabel: Record<string, string> = {
 
       <!-- 右侧照片：完整比例，边缘渐隐融入纸底，无硬边界 -->
       <div class="lg:col-span-7">
-        <div
-          class="[-webkit-mask-image:radial-gradient(120%_110%_at_58%_42%,black_38%,transparent_88%)] [mask-image:radial-gradient(120%_110%_at_58%_42%,black_38%,transparent_88%)]"
-        >
-          <img
-            src="/hero-nile.jpg"
-            alt="尼罗河上的三角帆船（felucca）"
-            width="2000"
-            height="1333"
-            class="h-auto w-full"
-            loading="eager"
-            decoding="async"
-          />
+        <div class="relative">
+          <div
+            class="[-webkit-mask-image:radial-gradient(120%_110%_at_58%_42%,black_38%,transparent_88%)] [mask-image:radial-gradient(120%_110%_at_58%_42%,black_38%,transparent_88%)]"
+          >
+            <img
+              src="/hero-nile.jpg"
+              alt="尼罗河上的三角帆船（felucca）"
+              width="2000"
+              height="1333"
+              class="h-auto w-full"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-paper"
+            aria-hidden="true"
+          >
+          </div>
         </div>
       </div>
     </div>
