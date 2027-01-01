@@ -47,16 +47,16 @@ const kindLabel: Record<string, string> = {
     >
     </div>
 
-    <!-- 深圳天际线：multiply 混合让黑底化入纸色，mask 让左缘渐隐，像烫在纸上的版画 -->
+    <!-- 深圳天际线：亮度抠图透明 PNG，mask 让左缘渐隐，像烫在纸上的版画 -->
     <div
       class="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] select-none sm:block lg:w-[38%]"
       aria-hidden="true"
       style="mask-image: linear-gradient(to left, black 55%, transparent 97%); -webkit-mask-image: linear-gradient(to left, black 55%, transparent 97%);"
     >
       <img
-        src="/hero-shenzhen.jpg"
+        src="/hero-shenzhen.png"
         alt=""
-        class="h-full w-full object-cover opacity-90 mix-blend-multiply [filter:sepia(0.3)_saturate(1.15)_contrast(1.02)]"
+        class="h-full w-full object-cover opacity-90"
         loading="eager"
       />
     </div>
