@@ -10,7 +10,9 @@ const { currentPath } = Astro.props;
 const links = [
   { href: '/', label: '首页' },
   { href: '/experience', label: '经历' },
-  { href: '/hobbies', label: '兴趣爱好' },
+  { href: '/photos', label: '摄影' },
+  { href: '/french', label: '法语' },
+  { href: '/places', label: '足迹' },
   { href: '/about', label: '关于我' },
 ];
 
@@ -28,15 +30,15 @@ const isActive = (href: string) => normalize(currentPath) === normalize(href);
       class="group flex items-center gap-2.5 text-lg font-semibold tracking-wide"
     >
       <span
-        class="grid h-8 w-8 place-items-center rounded-md bg-accent font-serif text-sm font-bold text-white transition-transform duration-300 group-hover:-rotate-6"
+        class="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-accent font-serif text-sm font-bold text-white transition-transform duration-300 group-hover:-rotate-6"
         aria-hidden="true"
       >
         {profile.name.slice(0, 1)}
       </span>
-      <span class="font-serif">{profile.name}</span>
+      <span class="hidden font-serif sm:inline">{profile.name}</span>
     </a>
 
-    <ul class="flex items-center gap-5 text-sm sm:gap-8 sm:text-base">
+    <ul class="flex items-center gap-3 text-sm sm:gap-6 sm:text-base">
       {
         links.map((link) => (
           <li>

@@ -7,18 +7,18 @@
 
 export const site = {
   /** 站点名称，用于浏览器标签页标题与全站页脚 */
-  name: '李明的个人网站',
+  name: "Xiao's Digital Life site",
   /** 默认页面标题后缀 */
-  titleSuffix: '李明的个人网站',
+  titleSuffix: "Xiao's personal site",
   /** 站点描述，用于搜索引擎摘要 */
-  description: '李明的个人展示网站：记录工作经历、兴趣爱好与生活点滴。',
+  description: 'Xiao的个人展示网站：记录工作经历、摄影作品、法语学习与旅行足迹。',
   language: 'zh-CN',
 };
 
 export const profile = {
-  name: '李明',
+  name: 'Xiao Li',
   /** 首页大标题下方的一句话自我介绍 */
-  tagline: '热爱技术与生活的开发者，相信认真做事自有回响。',
+  tagline: '这里记录我的一些生活点滴，慢慢完善中。',
   /** 首页「关于我」摘要板块 */
   summary:
     '我是一名软件工程师，白天写代码，晚上读书、拍照、爬山。这个网站是我的一方小天地，用来整理自己的经历，也记下那些让生活变得有趣的小事。',

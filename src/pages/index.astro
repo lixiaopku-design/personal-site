@@ -1,20 +1,36 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HobbyIcon from '../components/HobbyIcon.astro';
 import { profile, site } from '../data/profile';
 
 const allExperience = await getCollection('experience');
-const allHobbies = await getCollection('hobbies');
 
-// 首页精选：从经历中按开始时间取最近的 2 条，从兴趣中取 featured 的 4 条
+// 首页精选：从经历中按开始时间取最近的 2 条
 const featuredExperience = [...allExperience]
   .sort((a, b) => b.data.start.localeCompare(a.data.start))
   .slice(0, 2);
 
-const featuredHobbies = allHobbies
-  .filter((h) => h.data.featured)
-  .slice(0, 4);
+// 三个内容板块的入口卡片
+const sections = [
+  {
+    href: '/photos',
+    title: '摄影作品',
+    description: '走过的路，遇到的光——正在整理中的照片集。',
+    icon: '<path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  },
+  {
+    href: '/french',
+    title: '法语学习',
+    description: '从 A1 开始的缓慢爬坡，笔记都记在这里。',
+    icon: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15Z"/><path d="M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5Z"/><path d="M9 7.5h6M9 11h4"/>',
+  },
+  {
+    href: '/places',
+    title: '足迹',
+    description: '把去过的城市钉在一张地图上，附上当时的备注。',
+    icon: '<path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
+  },
+];
 
 const kindLabel: Record<string, string> = {
   work: '工作',
@@ -61,10 +77,10 @@ const kindLabel: Record<string, string> = {
           了解更多 →
         </a>
         <a
-          href="/experience"
+          href="/places"
           class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
         >
-          查看我的经历
+          看看我的足迹
         </a>
       </div>
     </div>
@@ -110,7 +126,7 @@ const kindLabel: Record<string, string> = {
       <div>
         <p class="text-sm tracking-[0.3em] text-accent">精选内容</p>
         <h2 class="mt-3 font-serif text-2xl font-bold sm:text-3xl">
-          最近的经历与热爱
+          最近的经历与创作
         </h2>
       </div>
     </div>
@@ -146,42 +162,51 @@ const kindLabel: Record<string, string> = {
       }
     </div>
 
-    <!-- 兴趣精选 -->
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <!-- 板块入口卡片 -->
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
       {
-        featuredHobbies.map((hobby) => (
+        sections.map((section) => (
           <a
-            href="/hobbies"
-            class="lift reveal group flex items-start gap-4 rounded-2xl border border-line bg-card p-6"
+            href={section.href}
+            class="lift reveal group flex flex-col rounded-2xl border border-line bg-card p-6"
           >
-            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-              <HobbyIcon name={hobby.data.icon} class="h-6 w-6" />
+            <span class="grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              <svg
+                viewBox="0 0 24 24"
+                class="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={section.icon}
+              />
             </span>
-            <span>
-              <span class="flex items-center gap-2">
-                <h3 class="font-serif text-lg font-semibold">{hobby.data.title}</h3>
-                {hobby.data.category && (
-                  <span class="rounded-full bg-paper-soft px-2.5 py-0.5 text-xs text-ink-faint">
-                    {hobby.data.category}
-                  </span>
-                )}
-              </span>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                {hobby.data.description}
-              </p>
+            <h3 class="mt-5 font-serif text-lg font-semibold transition-colors group-hover:text-accent">
+              {section.title}
+            </h3>
+            <p class="mt-1.5 flex-1 text-sm leading-relaxed text-ink-soft">
+              {section.description}
+            </p>
+            <span class="mt-4 inline-flex items-center gap-1 text-sm text-accent">
+              进入板块
+              <svg
+                viewBox="0 0 24 24"
+                class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
             </span>
           </a>
         ))
       }
-    </div>
-
-    <div class="reveal mt-10 text-center">
-      <a
-        href="/hobbies"
-        class="inline-block rounded-full border border-ink/15 px-6 py-2.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
-      >
-        查看全部兴趣爱好
-      </a>
     </div>
   </section>
 </BaseLayout>

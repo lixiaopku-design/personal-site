@@ -1,0 +1,216 @@
+---
+import 'leaflet/dist/leaflet.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { places } from '../data/places';
+
+// 按时间倒序排列下方列表；地图标记同时展示所有地点
+const sortedPlaces = [...places].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout title="足迹" description="足迹地图：记录到过的每一个地方。">
+  <section class="pt-16 sm:pt-24">
+    <header class="reveal mx-auto max-w-5xl px-5 sm:px-8">
+      <p class="text-sm tracking-[0.3em] text-accent">PLACES</p>
+      <h1 class="mt-3 font-serif text-3xl font-bold sm:text-5xl">足迹</h1>
+      <p class="mt-4 max-w-xl leading-relaxed text-ink-soft">
+        把去过的城市钉在一张地图上。点击列表中的卡片，地图会飞过去；点击标记点可以看到当时的备注。
+      </p>
+    </header>
+
+    <!-- 地图：占满页面宽度 -->
+    <div
+      id="places-map"
+      class="mt-10 h-[420px] w-full sm:h-[540px]"
+      role="application"
+      aria-label="足迹地图"
+    >
+    </div>
+    <p class="mx-auto mt-3 max-w-5xl px-5 text-xs text-ink-faint sm:px-8">
+      地图数据 © OpenStreetMap contributors · 瓦片来自 OpenStreetMap
+    </p>
+
+    <!-- 地点列表 -->
+    <div class="mx-auto max-w-5xl px-5 py-14 sm:px-8 sm:py-20">
+      <h2 class="reveal font-serif text-2xl font-bold">去过的地方</h2>
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          sortedPlaces.map((place, i) => (
+            <li>
+              <button
+                type="button"
+                data-place
+                data-lat={place.lat}
+                data-lng={place.lng}
+                class="lift reveal group flex h-full w-full cursor-pointer items-start gap-4 rounded-2xl border border-line bg-card p-5 text-left"
+              >
+                <span
+                  class="mt-0.5 font-serif text-lg font-bold text-ink-faint/70 transition-colors group-hover:text-accent"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="flex-1">
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <span class="font-serif text-lg font-semibold transition-colors group-hover:text-accent">
+                      {place.name}
+                    </span>
+                    <span class="text-xs text-ink-faint">{place.date}</span>
+                  </span>
+                  <span class="mt-1.5 block text-sm leading-relaxed text-ink-soft">
+                    {place.note}
+                  </span>
+                  <span class="mt-2 inline-flex items-center gap-1 text-xs text-accent opacity-0 transition-opacity group-hover:opacity-100">
+                    在地图中查看
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="h-3.5 w-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z" />
+                      <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="reveal mt-10 rounded-2xl border border-dashed border-line bg-card p-5 text-sm leading-relaxed text-ink-faint">
+        想添加新地点？打开
+        <code class="rounded bg-paper-soft px-1.5 py-0.5 text-accent">src/data/places.ts</code>
+        ，照着注释里的格式加一行经纬度即可，地图和列表会自动更新。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* 地图容器建立独立层叠上下文，避免地图控件压住吸顶导航 */
+  :global(#places-map) {
+    position: relative;
+    z-index: 0;
+    background: var(--color-paper-soft);
+  }
+
+  /* 地图内文字与弹窗微调，贴近纸墨主题 */
+  :global(.leaflet-container) {
+    font-family: var(--font-sans);
+  }
+
+  :global(.leaflet-popup-content-wrapper) {
+    border-radius: 0.75rem;
+    box-shadow:
+      0 12px 32px -12px rgb(38 36 31 / 0.25),
+      0 2px 6px -2px rgb(38 36 31 / 0.08);
+  }
+
+  :global(.leaflet-popup-content) {
+    margin: 14px 18px;
+    line-height: 1.6;
+  }
+
+  :global(.place-popup strong) {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+
+  :global(.place-popup .popup-date) {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--color-accent);
+  }
+
+  :global(.place-popup p) {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+  import { places } from '../data/places';
+
+  const mapEl = document.getElementById('places-map');
+
+  if (mapEl) {
+    const map = L.map(mapEl, { scrollWheelZoom: false });
+
+    // 鼠标移入地图后再启用滚轮缩放，避免滚动页面时地图抢滚轮
+    mapEl.addEventListener('mouseenter', () => map.scrollWheelZoom.enable());
+    mapEl.addEventListener('mouseleave', () => map.scrollWheelZoom.disable());
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    }).addTo(map);
+
+    // 朱砂红定位标记（自绘 SVG，无需额外图片资源）
+    const pinSvg = (color: string) =>
+      `<svg viewBox="0 0 24 24" width="28" height="36" style="display:block; filter: drop-shadow(0 2px 3px rgba(38,36,31,.3));" aria-hidden="true">
+        <path d="M12 22s-7-5.6-7-11.5a7 7 0 0 1 14 0C19 16.4 12 22 12 22Z" fill="${color}" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="12" cy="10.2" r="2.6" fill="#fff"/>
+      </svg>`;
+
+    const pinIcon = () =>
+      L.divIcon({
+        className: 'place-marker',
+        html: pinSvg('#b3452f'),
+        iconSize: [28, 36],
+        iconAnchor: [14, 33],
+        popupAnchor: [0, -30],
+      });
+
+    const bounds: [number, number][] = [];
+
+    for (const place of places) {
+      const marker = L.marker([place.lat, place.lng], {
+        icon: pinIcon(),
+        title: place.name,
+      }).addTo(map);
+
+      marker.bindPopup(
+        `<div class="place-popup">
+          <strong>${place.name}</strong>
+          <span class="popup-date">${place.date}</span>
+          <p>${place.note}</p>
+        </div>`,
+      );
+
+      bounds.push([place.lat, place.lng]);
+    }
+
+    if (bounds.length > 0) {
+      map.fitBounds(bounds, { padding: [48, 48] });
+    }
+
+    // 点击列表卡片，地图飞行到对应标记并弹出备注
+    document.querySelectorAll<HTMLElement>('[data-place]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const lat = Number(el.dataset.lat);
+        const lng = Number(el.dataset.lng);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+        map.flyTo([lat, lng], 12, { duration: 1.2 });
+        window.setTimeout(() => {
+          map.eachLayer((layer) => {
+            if (layer instanceof L.Marker) {
+              const ll = layer.getLatLng();
+              if (ll.lat === lat && ll.lng === lng) layer.openPopup();
+            }
+          });
+        }, 1300);
+      });
+    });
+  }
+</script>

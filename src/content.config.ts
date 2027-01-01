@@ -24,21 +24,34 @@ const experience = defineCollection({
   }),
 });
 
-// 兴趣爱好条目，Markdown 文件位于 src/content/hobbies/
-const hobbies = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/hobbies' }),
+// 摄影作品条目，Markdown 文件位于 src/content/photos/
+const photos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/photos' }),
   schema: z.object({
-    // 图标 key，对应兴趣爱好页中的 SVG 图标，可选值见 hobbies.astro
-    icon: z.enum(['camera', 'mountain', 'book', 'coffee', 'code', 'music']),
-    // 卡片标题
+    // 作品标题
     title: z.string(),
-    // 卡片一句话描述
+    // 拍摄日期，如 "2024.10"
+    date: z.string(),
+    // 拍摄地点
+    location: z.string(),
+    // 一句话说明
     description: z.string(),
-    // 是否在首页「精选内容」中展示
-    featured: z.boolean().default(false),
-    // 卡片角标 / 分类
-    category: z.string().optional(),
+    // 照片图片路径（放到 public/ 目录后填写，如 /photos/dsc-001.jpg），留空则显示占位卡片
+    image: z.string().optional(),
   }),
 });
 
-export const collections = { experience, hobbies };
+// 法语学习笔记，Markdown 文件位于 src/content/french/
+const french = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/french' }),
+  schema: z.object({
+    // 笔记标题
+    title: z.string(),
+    // 笔记日期，如 "2026.12"
+    date: z.string(),
+    // 难度等级：A1 / A2 / B1 等
+    level: z.string(),
+  }),
+});
+
+export const collections = { experience, photos, french };
