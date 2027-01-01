@@ -39,65 +39,58 @@ const kindLabel: Record<string, string> = {
 ---
 
 <BaseLayout title="首页" description={site.description}>
-  <!-- Hero 区：全宽照片横幅 + 纸色渐变罩 -->
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0">
-      <img
-        src="/hero-nile.jpg"
-        alt="尼罗河上的三角帆船（felucca）"
-        class="h-full w-full object-cover object-[62%_center] sm:object-[58%_center]"
-        loading="eager"
-      />
-      <!-- 移动端：整体轻罩（压暗 + 顶部/底部融入纸色） -->
-      <div
-        class="absolute inset-0 sm:hidden"
-        style="background: linear-gradient(to bottom, rgba(246,243,234,0.82) 0%, rgba(246,243,234,0.55) 45%, var(--color-paper) 100%);"
-        aria-hidden="true"
-      >
+  <!-- Hero 区：左文右图，照片为内嵌圆角卡片，完整显示不裁切 -->
+  <section class="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14 lg:px-8 lg:pt-16">
+    <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+      <!-- 左侧文字 -->
+      <div class="lg:col-span-5">
+        <p
+          class="hero-in flex items-center gap-3 text-sm tracking-[0.3em] text-accent"
+        >
+          <span class="inline-block h-px w-10 bg-accent" aria-hidden="true"
+          ></span>
+          你好，我是
+        </p>
+        <h1
+          class="hero-in hero-in-delay-1 mt-5 font-serif text-4xl font-bold leading-tight tracking-wide text-ink sm:text-5xl lg:text-6xl"
+        >
+          {profile.name}
+        </h1>
+        <p
+          class="hero-in hero-in-delay-2 mt-6 max-w-md text-lg leading-relaxed text-ink-soft"
+        >
+          {profile.tagline}
+        </p>
+        <div class="hero-in hero-in-delay-3 mt-9 flex flex-wrap gap-4">
+          <a
+            href="/about"
+            class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
+          >
+            了解更多 →
+          </a>
+          <a
+            href="/places"
+            class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+          >
+            看看我的足迹
+          </a>
+        </div>
       </div>
-      <!-- 桌面端：左侧纸色渐变罩 + 底部融入页面底色 -->
-      <div
-        class="absolute inset-0 hidden sm:block"
-        style="background: linear-gradient(to right, rgba(246,243,234,0.95) 0%, rgba(246,243,234,0.78) 32%, rgba(246,243,234,0) 62%), linear-gradient(to bottom, rgba(246,243,234,0.2) 0%, rgba(246,243,234,0) 28%, rgba(246,243,234,0.12) 78%, var(--color-paper) 100%);"
-        aria-hidden="true"
-      >
-      </div>
-    </div>
 
-    <div class="relative mx-auto max-w-5xl px-5 sm:px-8">
-      <div class="flex h-[400px] items-center sm:h-[500px] lg:h-[560px]">
-        <div class="max-w-xl">
-          <p
-            class="hero-in flex items-center gap-3 text-sm tracking-[0.3em] text-accent"
-          >
-            <span class="inline-block h-px w-10 bg-accent" aria-hidden="true"
-            ></span>
-            你好，我是
-          </p>
-          <h1
-            class="hero-in hero-in-delay-1 mt-5 font-serif text-4xl font-bold leading-tight tracking-wide text-ink sm:text-6xl lg:text-7xl"
-          >
-            {profile.name}
-          </h1>
-          <p
-            class="hero-in hero-in-delay-2 mt-6 text-lg leading-relaxed text-ink-soft"
-          >
-            {profile.tagline}
-          </p>
-          <div class="hero-in hero-in-delay-3 mt-9 flex flex-wrap gap-4">
-            <a
-              href="/about"
-              class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
-            >
-              了解更多 →
-            </a>
-            <a
-              href="/places"
-              class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-            >
-              看看我的足迹
-            </a>
-          </div>
+      <!-- 右侧照片：w-full h-auto 保持原始比例，船帆尖与水面完整 -->
+      <div class="lg:col-span-7">
+        <div
+          class="overflow-hidden rounded-2xl border border-line bg-card shadow-lg shadow-ink/5"
+        >
+          <img
+            src="/hero-nile.jpg"
+            alt="尼罗河上的三角帆船（felucca）"
+            width="2000"
+            height="1333"
+            class="h-auto w-full"
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </div>
     </div>
