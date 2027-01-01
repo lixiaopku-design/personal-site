@@ -72,4 +72,34 @@ const places = defineCollection({
   }),
 });
 
-export const collections = { experience, photos, french, places };
+// 水族笔记条目，Markdown 文件位于 src/content/aquarium/
+const aquarium = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/aquarium' }),
+  schema: z.object({
+    // 笔记标题
+    title: z.string(),
+    // 日期，如 "2026.12"
+    date: z.string(),
+    // 分类，如「水草」「灯鱼」「设备」
+    category: z.string(),
+    // 配图路径（放到 public/ 目录后填写，如 /uploads/xxx.jpg），可选
+    image: z.string().optional(),
+  }),
+});
+
+// 植物养护笔记条目，Markdown 文件位于 src/content/plants/
+const plants = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/plants' }),
+  schema: z.object({
+    // 笔记标题
+    title: z.string(),
+    // 日期，如 "2026.12"
+    date: z.string(),
+    // 分类，如「观叶」「多肉」「水培」
+    category: z.string(),
+    // 配图路径，可选
+    image: z.string().optional(),
+  }),
+});
+
+export const collections = { experience, photos, french, places, aquarium, plants };

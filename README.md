@@ -1,6 +1,6 @@
 # Xiao 的个人网站
 
-这是一个用 [Astro](https://astro.build) 搭建的个人展示网站，包含首页、经历、摄影、法语学习、足迹、关于我共 6 个页面。所有文字内容都是占位文案，替换成你自己的即可。
+这是一个用 [Astro](https://astro.build) 搭建的个人展示网站，包含首页、经历、摄影、法语学习、足迹、水族、植物、关于我共 8 个页面。所有文字内容都是占位文案，替换成你自己的即可。
 
 ## 如何本地预览（在电脑上打开网站）
 
@@ -24,6 +24,8 @@
 | 摄影作品（照片条目）         | `src/content/photos/` 目录下的 Markdown 文件，每个文件一张照片；有真实照片后把图片放进 `public/uploads/`，再把路径填到条目的 `image:` 字段（用 Pages CMS 上传会自动填好），不填则显示占位卡片 |
 | 法语学习笔记                 | `src/content/french/` 目录下的 Markdown 文件，每个文件一篇笔记，`---` 之后写正文（支持小标题、列表） |
 | 足迹地图上的地点             | `src/content/places/` 目录下的 Markdown 文件，每个文件一个地点，复制文件改 `name / lat / lng / date / note` 即可，地图和列表自动更新 |
+| 水族笔记                     | `src/content/aquarium/` 目录下的 Markdown 文件，每个文件一篇笔记，`image:` 可填上传后的 `/uploads/` 图片路径 |
+| 植物笔记                     | `src/content/plants/` 目录下的 Markdown 文件，格式与水族笔记相同 |
 
 ### 用 Pages CMS 在线编辑（可选）
 

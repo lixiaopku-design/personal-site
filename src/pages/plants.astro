@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const notes = await Promise.all(
+  (await getCollection('plants')).map(async (note) => ({
+    ...note,
+    renderedContent: await render(note),
+  })),
+);
+
+notes.sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title="植物" description="植物养护笔记：观叶、多肉与水培的记录。">
+  <section class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <header class="reveal">
+      <p class="text-sm tracking-[0.3em] text-accent">PLANTS</p>
+      <h1 class="mt-3 font-serif text-3xl font-bold sm:text-5xl">植物</h1>
+    </header>
+
+    <!-- 爱好介绍区 -->
+    <div class="reveal mt-8 rounded-2xl border border-line bg-card p-6 sm:p-7">
+      <div class="flex items-start gap-4">
+        <span
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 21v-8" />
+            <path d="M12 13c0-4.4-3-7-8-7 0 4.6 3 7 8 7Z" />
+            <path d="M12 13c0-4.4 3-7 8-7 0 4.6-3 7-8 7Z" />
+            <path d="M7 21h10" />
+          </svg>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-xl font-semibold">家里的绿色成员</h2>
+            <span
+              class="rounded-full bg-accent-soft px-3 py-0.5 text-xs font-medium text-accent-deep"
+            >
+              在养：龟背竹 · 多肉十二盆 · 水培绿萝
+            </span>
+          </div>
+          <div class="prose-block mt-3 space-y-3 text-[0.95rem]">
+            <p>
+              从一盆养不死的绿萝开始，家里植物越来越多：客厅有棵两岁的龟背竹，阳台是多肉的小天地，书架上还排着几瓶水培。植物不会说话，但每片新叶都是它们写的信。
+            </p>
+            <p>
+              这个页面记录养护心得和踩过的坑——度夏阵亡名单、浇水节奏、施肥配方，都留在这里备查。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 笔记列表 -->
+    <h2 class="reveal mt-14 font-serif text-2xl font-bold">养护笔记</h2>
+    <div class="mt-6 space-y-5">
+      {
+        notes.map((note) => (
+          <article class="lift reveal rounded-2xl border border-line bg-card p-6 sm:p-7">
+            {note.data.image && (
+              <div class="mb-4 overflow-hidden rounded-xl border border-line">
+                <img
+                  src={note.data.image}
+                  alt={note.data.title}
+                  class="h-auto w-full"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-deep">
+                {note.data.category}
+              </span>
+              <time class="text-sm text-ink-faint">{note.data.date}</time>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-semibold sm:text-2xl">
+              {note.data.title}
+            </h3>
+            <div class="note-body mt-3 text-[0.95rem]">
+              <note.renderedContent.Content />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

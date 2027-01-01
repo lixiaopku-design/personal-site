@@ -166,3 +166,65 @@ content:
         label: 正文
         type: rich-text
         hidden: true
+
+  - name: aquarium
+    label: 水族笔记
+    type: collection
+    path: src/content/aquarium
+    icon: fish-food-01
+    view:
+      fields: [title, date, category]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 笔记标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: string
+        required: true
+        description: 格式如「2027.01」
+      - name: category
+        label: 分类
+        type: string
+        required: true
+        description: 如「水草」「灯鱼」「设备」
+      - name: image
+        label: 配图
+        type: image
+        description: 可选；上传后自动填入 /uploads/ 开头的路径
+      - name: body
+        label: 笔记正文
+        type: rich-text
+
+  - name: plants
+    label: 植物笔记
+    type: collection
+    path: src/content/plants
+    icon: plant-02
+    view:
+      fields: [title, date, category]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 笔记标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: string
+        required: true
+        description: 格式如「2026.12」
+      - name: category
+        label: 分类
+        type: string
+        required: true
+        description: 如「观叶」「多肉」「水培」
+      - name: image
+        label: 配图
+        type: image
+        description: 可选；上传后自动填入 /uploads/ 开头的路径
+      - name: body
+        label: 笔记正文
+        type: rich-text

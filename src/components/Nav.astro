@@ -13,6 +13,8 @@ const links = [
   { href: '/photos', label: '摄影' },
   { href: '/french', label: '法语' },
   { href: '/places', label: '足迹' },
+  { href: '/aquarium', label: '水族' },
+  { href: '/plants', label: '植物' },
   { href: '/about', label: '关于我' },
 ];
 
@@ -38,7 +40,7 @@ const isActive = (href: string) => normalize(currentPath) === normalize(href);
       <span class="hidden font-serif sm:inline">{profile.name}</span>
     </a>
 
-    <ul class="flex items-center gap-3 text-sm sm:gap-6 sm:text-base">
+    <ul class="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
       {
         links.map((link) => (
           <li>

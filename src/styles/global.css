@@ -45,7 +45,7 @@ body {
   opacity: 1;
 }
 
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view() {
   .reveal {
     animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-timeline: view();
@@ -146,4 +146,92 @@ body {
 
 .prose-block p:first-child {
   margin-top: 0;
+}
+
+/* ---- 笔记正文排版（法语/水族/植物共用） ---- */
+.note-body p {
+  margin: 0.6rem 0;
+  line-height: 1.85;
+  color: var(--color-ink-soft);
+}
+
+.note-body p:first-child {
+  margin-top: 0;
+}
+
+.note-body ul,
+.note-body ol {
+  margin: 0.6rem 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.note-body ul li,
+.note-body ol li {
+  position: relative;
+  margin: 0.4rem 0;
+  padding-left: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-ink-soft);
+}
+
+.note-body ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.85em;
+  height: 2px;
+  width: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.note-body ol {
+  counter-reset: note-ol;
+}
+
+.note-body ol li {
+  counter-increment: note-ol;
+}
+
+.note-body ol li::before {
+  content: counter(note-ol) '.';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  background: none;
+  color: var(--color-accent);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.note-body strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.note-body table {
+  width: 100%;
+  margin: 0.8rem 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.note-body th,
+.note-body td {
+  border: 1px solid var(--color-line);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.note-body th {
+  background: var(--color-paper-soft);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.note-body td {
+  color: var(--color-ink-soft);
 }

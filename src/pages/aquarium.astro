@@ -1,0 +1,98 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const notes = await Promise.all(
+  (await getCollection('aquarium')).map(async (note) => ({
+    ...note,
+    renderedContent: await render(note),
+  })),
+);
+
+notes.sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+
+<BaseLayout title="水族" description="水族笔记：草缸开缸、生物与设备的记录。">
+  <section class="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <header class="reveal">
+      <p class="text-sm tracking-[0.3em] text-accent">AQUARIUM</p>
+      <h1 class="mt-3 font-serif text-3xl font-bold sm:text-5xl">水族</h1>
+    </header>
+
+    <!-- 爱好介绍区 -->
+    <div class="reveal mt-8 rounded-2xl border border-line bg-card p-6 sm:p-7">
+      <div class="flex items-start gap-4">
+        <span
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            class="h-6 w-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6 12c2.5-3.5 6-5.2 9.5-4.6 2.4.4 4.1 1.7 5.5 3.1a12 12 0 0 1-5.5 3.1C12 14.4 8.5 14.5 6 12Z" />
+            <path d="M6 12 3 9.5v5L6 12Z" />
+            <circle cx="16" cy="10.8" r="0.9" fill="currentColor" stroke="none" />
+            <path d="M4.5 19c1.8-.9 3.6-.9 5.4 0s3.6.9 5.4 0 3.6-.9 5.4 0" />
+          </svg>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 class="font-serif text-xl font-semibold">一缸一世界</h2>
+            <span
+              class="rounded-full bg-accent-soft px-3 py-0.5 text-xs font-medium text-accent-deep"
+            >
+              当前：60cm 草缸 · 开缸第一个月
+            </span>
+          </div>
+          <div class="prose-block mt-3 space-y-3 text-[0.95rem]">
+            <p>
+              养一缸水草是从小的心愿：一盏灯、一簇牛毛毡、一群在光影里穿梭的小鱼，缸外再吵，缸里永远安静。这个页面记录开缸过程、生物入缸日记和设备参数。
+            </p>
+            <p>
+              原则是小密度、慢折腾：先让水草长稳，再慢慢加鱼。下面的笔记按时间倒序，算是这口缸的成长档案。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 笔记列表 -->
+    <h2 class="reveal mt-14 font-serif text-2xl font-bold">养鱼笔记</h2>
+    <div class="mt-6 space-y-5">
+      {
+        notes.map((note) => (
+          <article class="lift reveal rounded-2xl border border-line bg-card p-6 sm:p-7">
+            {note.data.image && (
+              <div class="mb-4 overflow-hidden rounded-xl border border-line">
+                <img
+                  src={note.data.image}
+                  alt={note.data.title}
+                  class="h-auto w-full"
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-deep">
+                {note.data.category}
+              </span>
+              <time class="text-sm text-ink-faint">{note.data.date}</time>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-semibold sm:text-2xl">
+              {note.data.title}
+            </h3>
+            <div class="note-body mt-3 text-[0.95rem]">
+              <note.renderedContent.Content />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

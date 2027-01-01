@@ -30,6 +30,18 @@ const sections = [
     description: '把去过的城市钉在一张地图上，附上当时的备注。',
     icon: '<path d="M12 21s-7-5.1-7-11a7 7 0 0 1 14 0c0 5.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
   },
+  {
+    href: '/aquarium',
+    title: '水族',
+    description: '60cm 草缸的成长档案：开缸、生物与设备参数。',
+    icon: '<path d="M6 12c2.5-3.5 6-5.2 9.5-4.6 2.4.4 4.1 1.7 5.5 3.1a12 12 0 0 1-5.5 3.1C12 14.4 8.5 14.5 6 12Z"/><path d="M6 12 3 9.5v5L6 12Z"/><path d="M4.5 19c1.8-.9 3.6-.9 5.4 0s3.6.9 5.4 0 3.6-.9 5.4 0"/>',
+  },
+  {
+    href: '/plants',
+    title: '植物',
+    description: '家里绿色成员的养护笔记与度夏复盘。',
+    icon: '<path d="M12 21v-8"/><path d="M12 13c0-4.4-3-7-8-7 0 4.6 3 7 8 7Z"/><path d="M12 13c0-4.4 3-7 8-7 0 4.6-3 7-8 7Z"/><path d="M7 21h10"/>',
+  },
 ];
 
 const kindLabel: Record<string, string> = {
@@ -180,7 +192,7 @@ const kindLabel: Record<string, string> = {
     </div>
 
     <!-- 板块入口卡片 -->
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {
         sections.map((section) => (
           <a
