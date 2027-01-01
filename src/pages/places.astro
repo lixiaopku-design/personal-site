@@ -1,9 +1,10 @@
 ---
 import 'leaflet/dist/leaflet.css';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { places } from '../data/places';
 
-// 按时间倒序排列下方列表；地图标记同时展示所有地点
+// 从内容集合读取地点；地图标记展示全部，下方列表按时间倒序
+const places = (await getCollection('places')).map((entry) => entry.data);
 const sortedPlaces = [...places].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
@@ -83,12 +84,26 @@ const sortedPlaces = [...places].sort((a, b) => b.date.localeCompare(a.date));
       </ol>
 
       <p class="reveal mt-10 rounded-2xl border border-dashed border-line bg-card p-5 text-sm leading-relaxed text-ink-faint">
-        想添加新地点？打开
-        <code class="rounded bg-paper-soft px-1.5 py-0.5 text-accent">src/data/places.ts</code>
-        ，照着注释里的格式加一行经纬度即可，地图和列表会自动更新。
+        想添加新地点？在
+        <code class="rounded bg-paper-soft px-1.5 py-0.5 text-accent">src/content/places/</code>
+        目录下复制一个 Markdown 文件，改掉名称和经纬度即可，地图和列表会自动更新；经纬度可在
+        <a
+          href="https://www.openstreetmap.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:underline"
+        >OpenStreetMap</a>
+        地址栏的 <code class="rounded bg-paper-soft px-1 py-0.5">#map=缩放/纬度/经度</code> 中查到。
       </p>
     </div>
   </section>
+
+  <!-- 地点数据：构建时写入，客户端脚本读取（内容集合只能在服务端查询） -->
+  <script
+    type="application/json"
+    id="places-data"
+    set:html={JSON.stringify(places)}
+  />
 </BaseLayout>
 
 <style>
@@ -139,7 +154,23 @@ const sortedPlaces = [...places].sort((a, b) => b.date.localeCompare(a.date));
 
 <script>
   import L from 'leaflet';
-  import { places } from '../data/places';
+
+  interface Place {
+    name: string;
+    lat: number;
+    lng: number;
+    date: string;
+    note: string;
+  }
+
+  // 从页面内嵌的 JSON 读取地点数据
+  const dataEl = document.getElementById('places-data');
+  let places: Place[] = [];
+  try {
+    places = JSON.parse(dataEl?.textContent ?? '[]') as Place[];
+  } catch {
+    places = [];
+  }
 
   const mapEl = document.getElementById('places-map');
 

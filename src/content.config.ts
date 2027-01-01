@@ -54,4 +54,22 @@ const french = defineCollection({
   }),
 });
 
-export const collections = { experience, photos, french };
+// 足迹地点条目，Markdown 文件位于 src/content/places/
+// 正文可留空；经纬度数字可在 openstreetmap.org 地址栏 #map=缩放/纬度/经度 中查到
+const places = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/places' }),
+  schema: z.object({
+    // 地点名称，如「上海 · 外滩」
+    name: z.string(),
+    // 纬度，如 31.2397
+    lat: z.number(),
+    // 经度，如 121.4998
+    lng: z.number(),
+    // 到访时间，如 "2023.10"
+    date: z.string(),
+    // 一句话备注
+    note: z.string(),
+  }),
+});
+
+export const collections = { experience, photos, french, places };
