@@ -77,10 +77,10 @@ const kindLabel: Record<string, string> = {
         </div>
       </div>
 
-      <!-- 右侧照片：w-full h-auto 保持原始比例，船帆尖与水面完整 -->
+      <!-- 右侧照片：完整比例，边缘渐隐融入纸底，无硬边界 -->
       <div class="lg:col-span-7">
         <div
-          class="overflow-hidden rounded-2xl border border-line bg-card shadow-lg shadow-ink/5"
+          class="[-webkit-mask-image:radial-gradient(115%_105%_at_58%_42%,black_52%,transparent_97%)] [mask-image:radial-gradient(115%_105%_at_58%_42%,black_52%,transparent_97%)]"
         >
           <img
             src="/hero-nile.jpg"
