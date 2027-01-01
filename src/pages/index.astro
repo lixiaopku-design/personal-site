@@ -42,14 +42,23 @@ const kindLabel: Record<string, string> = {
   <!-- Hero 区 -->
   <section class="relative overflow-hidden">
     <div
-      class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-soft blur-3xl"
-      aria-hidden="true"
-    >
-    </div>
-    <div
       class="pointer-events-none absolute -left-32 top-40 h-64 w-64 rounded-full bg-paper-soft blur-3xl"
       aria-hidden="true"
     >
+    </div>
+
+    <!-- 深圳天际线：multiply 混合让黑底化入纸色，mask 让左缘渐隐，像烫在纸上的版画 -->
+    <div
+      class="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] select-none sm:block lg:w-[38%]"
+      aria-hidden="true"
+      style="mask-image: linear-gradient(to left, black 55%, transparent 97%); -webkit-mask-image: linear-gradient(to left, black 55%, transparent 97%);"
+    >
+      <img
+        src="/hero-shenzhen.jpg"
+        alt=""
+        class="h-full w-full object-cover opacity-90 mix-blend-multiply [filter:sepia(0.3)_saturate(1.15)_contrast(1.02)]"
+        loading="eager"
+      />
     </div>
 
     <div
