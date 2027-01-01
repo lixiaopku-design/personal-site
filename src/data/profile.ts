@@ -28,7 +28,7 @@ export const profile = {
     '工作之外，我喜欢背着相机去城市边缘闲逛，也喜欢在周末进山徒步。我相信长期主义：认真读书、坚持锻炼、持续记录，把日子过成自己期待的样子。',
     '如果你对我的经历感兴趣，或者只是想聊聊某本书、某条徒步路线，欢迎通过下面的方式联系我。',
   ],
-  location: '中国 · 上海',
+  location: '中国 · 深圳',
   email: 'hello@example.com',
   github: 'https://github.com/yourname',
   wechat: 'liming-example',
