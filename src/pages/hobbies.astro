@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbyIcon from '../components/HobbyIcon.astro';
+
+const hobbies = await Promise.all(
+  (await getCollection('hobbies')).map(async (hobby) => ({
+    ...hobby,
+    renderedContent: await render(hobby),
+  })),
+);
+
+// 卡片装饰角标颜色轮换
+const accents = [
+  'bg-accent-soft text-accent',
+  'bg-emerald-50 text-emerald-700',
+  'bg-sky-50 text-sky-700',
+  'bg-amber-50 text-amber-700',
+  'bg-violet-50 text-violet-700',
+  'bg-rose-50 text-rose-700',
+];
+---
+
+<BaseLayout title="兴趣爱好" description="李明的兴趣爱好：摄影、徒步、阅读与更多。">
+  <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+    <header class="reveal">
+      <p class="text-sm tracking-[0.3em] text-accent">HOBBIES</p>
+      <h1 class="mt-3 font-serif text-3xl font-bold sm:text-5xl">兴趣爱好</h1>
+      <p class="mt-4 max-w-xl leading-relaxed text-ink-soft">
+        工作之外，这些小事让日子有了滋味。排名不分先后，热爱程度不分伯仲。
+      </p>
+    </header>
+
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        hobbies.map((hobby, i) => (
+          <article class="lift reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card p-6">
+            <!-- 装饰性背景圆 -->
+            <span
+              class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-paper-soft transition-transform duration-500 group-hover:scale-150"
+              aria-hidden="true"
+            />
+
+            <div class="relative">
+              <div class="flex items-center justify-between">
+                <span
+                  class:list={[
+                    'grid h-12 w-12 place-items-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110',
+                    accents[i % accents.length],
+                  ]}
+                >
+                  <HobbyIcon name={hobby.data.icon} class="h-6 w-6" />
+                </span>
+                {hobby.data.category && (
+                  <span class="text-xs text-ink-faint">
+                    {hobby.data.category}
+                  </span>
+                )}
+              </div>
+
+              <h2 class="mt-5 font-serif text-xl font-semibold transition-colors group-hover:text-accent">
+                {hobby.data.title}
+              </h2>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-soft">
+                {hobby.data.description}
+              </p>
+
+              {(hobby.body ?? '').trim().length > 0 && (
+                <div class="prose-block mt-3 border-t border-dashed border-line pt-3 text-sm">
+                  <hobby.renderedContent.Content />
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

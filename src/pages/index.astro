@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbyIcon from '../components/HobbyIcon.astro';
+import { profile, site } from '../data/profile';
+
+const allExperience = await getCollection('experience');
+const allHobbies = await getCollection('hobbies');
+
+// 首页精选：从经历中按开始时间取最近的 2 条，从兴趣中取 featured 的 4 条
+const featuredExperience = [...allExperience]
+  .sort((a, b) => b.data.start.localeCompare(a.data.start))
+  .slice(0, 2);
+
+const featuredHobbies = allHobbies
+  .filter((h) => h.data.featured)
+  .slice(0, 4);
+
+const kindLabel: Record<string, string> = {
+  work: '工作',
+  education: '教育',
+};
+---
+
+<BaseLayout title="首页" description={site.description}>
+  <!-- Hero 区 -->
+  <section class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent-soft blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute -left-32 top-40 h-64 w-64 rounded-full bg-paper-soft blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div
+      class="relative mx-auto max-w-5xl px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28"
+    >
+      <p class="hero-in flex items-center gap-3 text-sm tracking-[0.3em] text-accent">
+        <span class="inline-block h-px w-10 bg-accent" aria-hidden="true"></span>
+        你好，我是
+      </p>
+      <h1
+        class="hero-in hero-in-delay-1 mt-5 font-serif text-5xl font-bold leading-tight tracking-wide sm:text-7xl"
+      >
+        {profile.name}
+      </h1>
+      <p
+        class="hero-in hero-in-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
+      >
+        {profile.tagline}
+      </p>
+      <div class="hero-in hero-in-delay-3 mt-10 flex flex-wrap gap-4">
+        <a
+          href="/about"
+          class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
+        >
+          了解更多 →
+        </a>
+        <a
+          href="/experience"
+          class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+        >
+          查看我的经历
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个人简介摘要 -->
+  <section class="border-y border-line bg-paper-soft/60">
+    <div
+      class="mx-auto grid max-w-5xl gap-8 px-5 py-14 sm:grid-cols-[auto_1fr] sm:gap-14 sm:px-8 sm:py-18"
+    >
+      <div class="flex items-start gap-4 sm:flex-col sm:items-center">
+        <div
+          class="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-accent font-serif text-3xl font-bold text-white shadow-lg shadow-accent/20"
+          aria-hidden="true"
+        >
+          {profile.name.slice(0, 1)}
+        </div>
+        <p class="mt-1 text-sm text-ink-faint sm:mt-3 sm:text-center">
+          {profile.location}
+        </p>
+      </div>
+      <div class="reveal">
+        <h2 class="font-serif text-2xl font-bold sm:text-3xl">关于我</h2>
+        <p class="mt-4 leading-loose text-ink-soft">
+          {profile.summary}
+        </p>
+        <a
+          href="/about"
+          class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-deep"
+        >
+          继续认识我
+          <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选内容 -->
+  <section class="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+    <div class="reveal flex items-end justify-between">
+      <div>
+        <p class="text-sm tracking-[0.3em] text-accent">精选内容</p>
+        <h2 class="mt-3 font-serif text-2xl font-bold sm:text-3xl">
+          最近的经历与热爱
+        </h2>
+      </div>
+    </div>
+
+    <!-- 经历精选 -->
+    <div class="mt-10 space-y-4">
+      {
+        featuredExperience.map((item) => (
+          <a
+            href="/experience"
+            class="lift reveal group flex flex-col gap-2 rounded-2xl border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <p class="text-xs text-ink-faint">
+                {item.data.start} – {item.data.end} · {kindLabel[item.data.kind]}
+              </p>
+              <h3 class="mt-1.5 font-serif text-lg font-semibold transition-colors group-hover:text-accent">
+                {item.data.title} · {item.data.org}
+              </h3>
+              <p class="mt-1 text-sm text-ink-soft">{item.data.summary}</p>
+            </div>
+            <span
+              class="mt-2 inline-flex items-center gap-1 text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100 sm:mt-0"
+              aria-hidden="true"
+            >
+              查看全部
+              <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- 兴趣精选 -->
+    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+      {
+        featuredHobbies.map((hobby) => (
+          <a
+            href="/hobbies"
+            class="lift reveal group flex items-start gap-4 rounded-2xl border border-line bg-card p-6"
+          >
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+              <HobbyIcon name={hobby.data.icon} class="h-6 w-6" />
+            </span>
+            <span>
+              <span class="flex items-center gap-2">
+                <h3 class="font-serif text-lg font-semibold">{hobby.data.title}</h3>
+                {hobby.data.category && (
+                  <span class="rounded-full bg-paper-soft px-2.5 py-0.5 text-xs text-ink-faint">
+                    {hobby.data.category}
+                  </span>
+                )}
+              </span>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-soft">
+                {hobby.data.description}
+              </p>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="reveal mt-10 text-center">
+      <a
+        href="/hobbies"
+        class="inline-block rounded-full border border-ink/15 px-6 py-2.5 text-sm text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        查看全部兴趣爱好
+      </a>
+    </div>
+  </section>
+</BaseLayout>

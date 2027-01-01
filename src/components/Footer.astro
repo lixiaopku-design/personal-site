@@ -1,0 +1,48 @@
+---
+import { profile, site } from '../data/profile';
+---
+
+<footer class="border-t border-line bg-paper-soft">
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+  >
+    <div class="flex items-center gap-4">
+      <span
+        class="vertical-rl hidden select-none rounded border border-line bg-card px-1.5 py-3 font-serif text-xs text-ink-faint sm:block"
+        aria-hidden="true"
+      >
+        山高水长
+      </span>
+      <div>
+        <p class="font-serif text-lg font-semibold">{site.name}</p>
+        <p class="mt-1 text-sm text-ink-faint">
+          © {new Date().getFullYear()} {profile.name} · 用 Astro 与 Tailwind CSS 构建
+        </p>
+      </div>
+    </div>
+
+    <ul class="flex items-center gap-5 text-sm text-ink-soft">
+      <li>
+        <a
+          href={`mailto:${profile.email}`}
+          class="transition-colors hover:text-accent"
+        >
+          邮箱
+        </a>
+      </li>
+      <li>
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-accent"
+        >
+          GitHub
+        </a>
+      </li>
+      <li>
+        <a href="/about" class="transition-colors hover:text-accent">关于我</a>
+      </li>
+    </ul>
+  </div>
+</footer>
