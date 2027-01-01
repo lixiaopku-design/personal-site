@@ -39,58 +39,66 @@ const kindLabel: Record<string, string> = {
 ---
 
 <BaseLayout title="首页" description={site.description}>
-  <!-- Hero 区 -->
+  <!-- Hero 区：全宽照片横幅 + 纸色渐变罩 -->
   <section class="relative overflow-hidden">
-    <div
-      class="pointer-events-none absolute -left-32 top-40 h-64 w-64 rounded-full bg-paper-soft blur-3xl"
-      aria-hidden="true"
-    >
-    </div>
-
-    <!-- 深圳天际线：亮度抠图透明 PNG，mask 让左缘渐隐，像烫在纸上的版画 -->
-    <div
-      class="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] select-none sm:block lg:w-[38%]"
-      aria-hidden="true"
-      style="mask-image: linear-gradient(to left, black 55%, transparent 97%); -webkit-mask-image: linear-gradient(to left, black 55%, transparent 97%);"
-    >
+    <div class="absolute inset-0">
       <img
-        src="/hero-shenzhen.png"
-        alt=""
-        class="h-full w-full object-cover opacity-90"
+        src="/hero-nile.jpg"
+        alt="尼罗河上的三角帆船（felucca）"
+        class="h-full w-full object-cover object-[62%_center] sm:object-[58%_center]"
         loading="eager"
       />
+      <!-- 移动端：整体轻罩（压暗 + 顶部/底部融入纸色） -->
+      <div
+        class="absolute inset-0 sm:hidden"
+        style="background: linear-gradient(to bottom, rgba(246,243,234,0.82) 0%, rgba(246,243,234,0.55) 45%, var(--color-paper) 100%);"
+        aria-hidden="true"
+      >
+      </div>
+      <!-- 桌面端：左侧纸色渐变罩 + 底部融入页面底色 -->
+      <div
+        class="absolute inset-0 hidden sm:block"
+        style="background: linear-gradient(to right, rgba(246,243,234,0.95) 0%, rgba(246,243,234,0.78) 32%, rgba(246,243,234,0) 62%), linear-gradient(to bottom, rgba(246,243,234,0.2) 0%, rgba(246,243,234,0) 28%, rgba(246,243,234,0.12) 78%, var(--color-paper) 100%);"
+        aria-hidden="true"
+      >
+      </div>
     </div>
 
-    <div
-      class="relative mx-auto max-w-5xl px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28"
-    >
-      <p class="hero-in flex items-center gap-3 text-sm tracking-[0.3em] text-accent">
-        <span class="inline-block h-px w-10 bg-accent" aria-hidden="true"></span>
-        你好，我是
-      </p>
-      <h1
-        class="hero-in hero-in-delay-1 mt-5 font-serif text-5xl font-bold leading-tight tracking-wide sm:text-7xl"
-      >
-        {profile.name}
-      </h1>
-      <p
-        class="hero-in hero-in-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl"
-      >
-        {profile.tagline}
-      </p>
-      <div class="hero-in hero-in-delay-3 mt-10 flex flex-wrap gap-4">
-        <a
-          href="/about"
-          class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
-        >
-          了解更多 →
-        </a>
-        <a
-          href="/places"
-          class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
-        >
-          看看我的足迹
-        </a>
+    <div class="relative mx-auto max-w-5xl px-5 sm:px-8">
+      <div class="flex h-[400px] items-center sm:h-[500px] lg:h-[560px]">
+        <div class="max-w-xl">
+          <p
+            class="hero-in flex items-center gap-3 text-sm tracking-[0.3em] text-accent"
+          >
+            <span class="inline-block h-px w-10 bg-accent" aria-hidden="true"
+            ></span>
+            你好，我是
+          </p>
+          <h1
+            class="hero-in hero-in-delay-1 mt-5 font-serif text-4xl font-bold leading-tight tracking-wide text-ink sm:text-6xl lg:text-7xl"
+          >
+            {profile.name}
+          </h1>
+          <p
+            class="hero-in hero-in-delay-2 mt-6 text-lg leading-relaxed text-ink-soft"
+          >
+            {profile.tagline}
+          </p>
+          <div class="hero-in hero-in-delay-3 mt-9 flex flex-wrap gap-4">
+            <a
+              href="/about"
+              class="rounded-full bg-accent px-7 py-3 text-sm font-medium text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:bg-accent-deep"
+            >
+              了解更多 →
+            </a>
+            <a
+              href="/places"
+              class="rounded-full border border-ink/15 bg-card px-7 py-3 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+            >
+              看看我的足迹
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

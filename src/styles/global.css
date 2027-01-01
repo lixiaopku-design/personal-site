@@ -7,19 +7,19 @@
   --font-serif: "Iowan Old Style", "Palatino", "Source Han Serif SC",
     "Songti SC", "STSong", Georgia, "SimSun", serif;
 
-  --color-paper: #f8f7f1;
-  --color-paper-soft: #eff0e9;
+  --color-paper: #f6f3ea;
+  --color-paper-soft: #edeade;
   --color-card: #ffffff;
   --color-ink: #232722;
   --color-ink-soft: #585a52;
   --color-ink-faint: #878a80;
-  --color-line: #e2e4d8;
-  --color-accent: #0e7490;
-  --color-accent-deep: #155e75;
-  --color-accent-soft: #e3f2f5;
-  --color-flare: #c2410c;
-  --color-flare-deep: #9a3412;
-  --color-flare-soft: #fdeee3;
+  --color-line: #e3dfcd;
+  --color-accent: #0e5a5e;
+  --color-accent-deep: #0a4548;
+  --color-accent-soft: #e2edec;
+  --color-flare: #b45309;
+  --color-flare-deep: #92400e;
+  --color-flare-soft: #faeeda;
   --color-night: #1c1a16;
 }
 
